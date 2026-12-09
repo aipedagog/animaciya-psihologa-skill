@@ -7,9 +7,10 @@
     {"id":"edinica","type":"string","label":"Знак или слово после числа","default":"+","maxLength":6},
     {"id":"podpis","type":"string","label":"Что значит число","default":"часов консультаций с людьми, которые устали жить на автомате","maxLength":80},
     {"id":"istochnik","type":"string","label":"Откуда число (источник или «по моей практике»)","default":"По моей практике с 2018 года","maxLength":60},
-    {"id":"fon","type":"color","label":"Цвет фона","default":"#1f2a44"},
-    {"id":"akcent","type":"color","label":"Цвет числа","default":"#f2b84b"},
-    {"id":"tekst","type":"color","label":"Цвет текста","default":"#f6f1e7"}
+    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#b3cdd7"},
+    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#5bc0de"},
+    {"id":"akcent","type":"color","label":"Цвет числа","default":"#052a3d"},
+    {"id":"tekst","type":"color","label":"Цвет текста","default":"#0b132b"}
   ]'
 >
   <head>
@@ -20,7 +21,7 @@
       /*SHRIFTY*/
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); color: var(--tekst); }
 
       /* Тонкая сетка точек: фон не плоский */
       #setka {

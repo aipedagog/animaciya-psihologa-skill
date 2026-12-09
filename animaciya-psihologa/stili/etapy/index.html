@@ -9,9 +9,10 @@
     {"id":"opisanie2","type":"string","label":"Шаг 2, пояснение","default":"Встречи раз в неделю, темп выбираете вы","maxLength":52},
     {"id":"etap3","type":"string","label":"Шаг 3","default":"Итог","maxLength":22},
     {"id":"opisanie3","type":"string","label":"Шаг 3, пояснение","default":"Сверяем, что изменилось, и решаем, как дальше","maxLength":52},
-    {"id":"fon","type":"color","label":"Цвет фона","default":"#f4efe6"},
-    {"id":"akcent","type":"color","label":"Цвет линии и точек","default":"#b5523b"},
-    {"id":"tekst","type":"color","label":"Цвет текста","default":"#25221e"}
+    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#b3cdd7"},
+    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#f4d6b0"},
+    {"id":"akcent","type":"color","label":"Цвет линии и точек","default":"#117192"},
+    {"id":"tekst","type":"color","label":"Цвет текста","default":"#0b132b"}
   ]'
 >
   <head>
@@ -31,7 +32,7 @@
       @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); color: var(--tekst); }
 
       #pyatno { position: absolute; left: 560px; top: -260px; width: 900px; height: 900px; border-radius: 50%; background: var(--akcent); opacity: 0.10; }
 

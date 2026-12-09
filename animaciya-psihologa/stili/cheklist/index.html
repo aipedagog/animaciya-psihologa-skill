@@ -7,8 +7,9 @@
     {"id":"punkt2","type":"string","label":"Пункт 2","default":"Сон не восстанавливает","maxLength":34},
     {"id":"punkt3","type":"string","label":"Пункт 3","default":"Радует только «ничего не делать»","maxLength":34},
     {"id":"pometka","type":"string","label":"Пометка от руки внизу","default":"узнали себя? пишите","maxLength":26},
-    {"id":"fon","type":"color","label":"Цвет фона","default":"#7d8f69"},
-    {"id":"chernila","type":"color","label":"Цвет галочек и пометки","default":"#c2412d"}
+    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#19d1e6"},
+    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#5bc0de"},
+    {"id":"chernila","type":"color","label":"Цвет галочек и пометки","default":"#d97706"}
   ]'
 >
   <head>
@@ -28,7 +29,7 @@
       @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); }
       #svet { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1000px at 50% 42%, rgba(255,255,255,0.14), rgba(0,0,0,0) 70%); }
 
       #kartochka {

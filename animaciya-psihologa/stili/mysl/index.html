@@ -6,9 +6,11 @@
     {"id":"stroka2","type":"string","label":"Строка 2 (её выделит цвет)","default":"не лениться,","maxLength":14},
     {"id":"stroka3","type":"string","label":"Строка 3","default":"а чинить себя","maxLength":14},
     {"id":"podpis","type":"string","label":"Подпись внизу","default":"Анна Светлова, психолог","maxLength":34},
-    {"id":"fon","type":"color","label":"Цвет фона","default":"#ede6da"},
-    {"id":"akcent","type":"color","label":"Цвет выделения","default":"#2c4bd1"},
-    {"id":"tekst","type":"color","label":"Цвет текста","default":"#191714"}
+    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#f4d6b0"},
+    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#f8e6cf"},
+    {"id":"akcent","type":"color","label":"Цвет плашки и круга","default":"#117192"},
+    {"id":"tekst2","type":"color","label":"Цвет текста на плашке","default":"#ffffff"},
+    {"id":"tekst","type":"color","label":"Цвет текста","default":"#0b132b"}
   ]'
 >
   <head>
@@ -28,7 +30,7 @@
       @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); color: var(--tekst); }
 
       #krug { position: absolute; left: 700px; top: 250px; width: 260px; height: 260px; border-radius: 50%; background: var(--akcent); }
       #ramka { position: absolute; left: 80px; right: 80px; top: 230px; bottom: 590px; border-top: 6px solid var(--tekst); border-bottom: 6px solid var(--tekst); }
@@ -40,7 +42,7 @@
         letter-spacing: -0.035em; white-space: nowrap;
       }
       #fon2 { position: absolute; left: 80px; top: 770px; height: 170px; width: 920px; background: var(--akcent); }
-      #r2 .slova { color: var(--fon); }
+      #r2 .slova { color: var(--tekst2); }
 
       #podpis-okno { position: absolute; left: 100px; right: 100px; top: 1230px; }
       #podpis { font-family: "PT Serif", serif; font-weight: 400; font-size: 36px; font-style: normal; }
