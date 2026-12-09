@@ -1,0 +1,112 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+  {"id":"istochnik","type":"string","label":"Рубрика или издание","default":"Рубрика: выгорание","maxLength":30},
+  {"id":"zagolovok","type":"string","label":"Заголовок статьи","default":"Почему отдых не помогает, когда вы выгорели","maxLength":64},
+  {"id":"avtor","type":"string","label":"Автор","default":"Анна Светлова, психолог","maxLength":36},
+  {"id":"stroka","type":"string","label":"Главная строка (под маркером)","default":"Отдых возвращает силы, но не возвращает смысл.","maxLength":90},
+  {"id":"pometka","type":"string","label":"Пометка карандашом","default":"вот в этом суть","maxLength":22},
+  {"id":"fon","type":"color","label":"Стол","default":"#1c2541"},
+  {"id":"list","type":"color","label":"Бумага","default":"#f4d6b0"},
+  {"id":"marker","type":"color","label":"Маркер","default":"#d97706"},
+  {"id":"chernila","type":"color","label":"Карандаш и стрелка","default":"#5bc0de"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+      #scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1500px; perspective-origin: 540px 700px; overflow: hidden; }
+      #plane { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; transform-origin: 540px 760px; }
+      #stol {
+        position: absolute; left: -1400px; top: -1400px; width: 3880px; height: 4720px; background-color: var(--fon);
+        background-image:
+          repeating-linear-gradient(90deg, #3A506B 0 3px, transparent 3px 180px),
+          repeating-linear-gradient(0deg, #3A506B 0 3px, transparent 3px 180px);
+        background-position: 40px 40px;
+      }
+      #ten { position: absolute; left: 110px; top: 240px; width: 860px; height: 980px; background: #0B132B; filter: blur(30px); }
+      #listwrap { position: absolute; left: 110px; top: 240px; width: 860px; height: 980px; transform-style: flat; }
+      #list {
+        position: relative; width: 860px; height: 980px; background: var(--list);
+        padding: 56px 56px 60px; display: flex; flex-direction: column; color: #0B132B;
+      }
+      #istochnik { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 16px; border-bottom: 6px solid #0B132B; }
+      #zagolovok { margin-top: 26px; font-family: "PT Serif", serif; font-weight: 700; font-size: 78px; line-height: 1.03; letter-spacing: -0.01em; }
+      #avtor { margin-top: 22px; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 32px; }
+      #kolonki { margin-top: 26px; display: flex; gap: 40px; border-top: 3px solid #0B132B; padding-top: 24px; }
+      .kol { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+      .kol i { display: block; height: 13px; background: #3A506B; }
+      #niz { margin-top: auto; }
+      #stroka {
+        font-family: "PT Serif", serif; font-weight: 700; font-size: 56px; line-height: 1.28; color: #0B132B;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 2px 10px;
+        background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-size: 0% 100%;
+      }
+      #pometka {
+        position: absolute; left: 600px; top: 1250px; font-family: "Caveat", cursive; font-weight: 700; font-size: 60px; line-height: 1; color: var(--chernila); white-space: nowrap;
+      }
+      #strelka { position: absolute; left: 0; top: 0; width: 1080px; height: 1400px; overflow: visible; }
+      #strelka path { fill: none; stroke: var(--chernila); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="scena">
+        <div id="plane">
+          <div id="stol"></div>
+          <div id="ten"></div>
+          <div id="listwrap">
+            <div id="list">
+              <div id="istochnik" data-var-text="istochnik">Рубрика: выгорание</div>
+              <div id="zagolovok" data-var-text="zagolovok">Почему отдых не помогает, когда вы выгорели</div>
+              <div id="avtor" data-var-text="avtor">Анна Светлова, психолог</div>
+              <div id="kolonki"><div class="kol" id="k1"></div><div class="kol" id="k2"></div></div>
+              <div id="niz"><span id="stroka" data-var-text="stroka">Отдых возвращает силы, но не возвращает смысл.</span></div>
+            </div>
+          </div>
+          <svg id="strelka" viewBox="0 0 1080 1400" xmlns="http://www.w3.org/2000/svg">
+            <path id="s1" pathLength="1" d="M 600 1292 C 520 1312, 440 1280, 392 1208"/>
+            <path id="s2" pathLength="1" d="M 392 1208 L 384 1248 M 392 1208 L 428 1230"/>
+          </svg>
+          <div id="pometka" data-var-text="pometka">вот в этом суть</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Всё от зерна: рваный край и «строчки» текста
+      let zerno = 20261209;
+      const slych = () => { zerno |= 0; zerno = (zerno + 0x6d2b79f5) | 0; let t = Math.imul(zerno ^ (zerno >>> 15), 1 | zerno); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      ["k1", "k2"].forEach((id) => {
+        const k = document.getElementById(id);
+        for (let i = 0; i < 4; i++) { const e = document.createElement("i"); e.style.width = (i === 3 ? 40 + slych() * 30 : 88 + slych() * 12) + "%"; k.appendChild(e); }
+      });
+      const W = 860, H = 980, pts = ["0px 0px", W + "px 0px"];
+      for (let x = W; x >= 0; x -= 14) pts.push(x + "px " + (H - 4 - slych() * slych() * 26 - (Math.floor(x / 140) % 2) * 5) + "px");
+      document.getElementById("list").style.clipPath = "polygon(" + pts.join(",") + ")";
+
+      const tl = gsap.timeline({ paused: true });
+      // камера: наезд и наклон, к концу замедляется и стоит
+      tl.fromTo("#plane", { rotationX: 34, rotationZ: -7, scale: 0.9, x: -30, y: 70 }, { rotationX: 9, rotationZ: -1.2, scale: 1.04, x: 0, y: 0, duration: 4.4, ease: "power3.out" }, 0);
+      // лист ложится на стол, тень сжимается
+      tl.fromTo("#listwrap", { z: 110 }, { z: 6, duration: 1.9, ease: "power3.out" }, 0);
+      tl.fromTo("#ten", { x: 64, y: 96, scale: 1.02, filter: "blur(46px)" }, { x: 12, y: 20, scale: 1, filter: "blur(12px)", duration: 1.9, ease: "power3.out" }, 0);
+      // маркер проводит по строке
+      tl.fromTo("#stroka", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 1.2, ease: "power2.inOut" }, 1.5);
+      // карандашная пометка и стрелка
+      tl.fromTo("#pometka", { clipPath: "inset(-10px 100% -10px 0px)", z: 8 }, { clipPath: "inset(-10px 0% -10px 0px)", z: 8, duration: 0.7, ease: "power1.inOut" }, 2.9);
+      tl.fromTo("#s1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 3.5);
+      tl.fromTo("#s2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 4.05);
+      tl.fromTo("#strelka", { z: 8 }, { z: 8, duration: 0.01 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

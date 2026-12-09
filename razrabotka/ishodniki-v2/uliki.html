@@ -1,0 +1,104 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+  {"id":"zagolovok","type":"string","label":"Заголовок сверху","default":"Что я вижу в практике про сон и тревогу","maxLength":40},
+  {"id":"cifra","type":"string","label":"Цифра на графике","default":"3 из 5","maxLength":8},
+  {"id":"podpis_cifry","type":"string","label":"Подпись к цифре","default":"по моей практике","maxLength":40},
+  {"id":"citata","type":"string","label":"Цитата на втором листе","default":"Тревога громче всего говорит ночью, когда тихо.","maxLength":80},
+  {"id":"avtor_citaty","type":"string","label":"Чья цитата","default":"психолог, из моих заметок","maxLength":34},
+  {"id":"vyvod","type":"string","label":"Вывод на третьем листе","default":"Сон — часть работы с тревогой","maxLength":40},
+  {"id":"istochnik","type":"string","label":"Источник (мелко внизу)","default":"Источник: наблюдения из моей практики","maxLength":50},
+  {"id":"fon","type":"color","label":"Стол","default":"#1c2541"},
+  {"id":"list","type":"color","label":"Бумага","default":"#f4d6b0"},
+  {"id":"marker","type":"color","label":"Маркер","default":"#d97706"},
+  {"id":"chernila","type":"color","label":"Карандаш и стрелка","default":"#5bc0de"},
+  {"id":"akcent","type":"color","label":"Лист с выводом","default":"#19d1e6"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+      #scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1700px; perspective-origin: 540px 760px; overflow: hidden; }
+      #plane { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; transform-origin: 540px 800px; }
+      #stol {
+        position: absolute; left: -1400px; top: -1400px; width: 3880px; height: 4720px; background-color: var(--fon);
+        background-image: repeating-linear-gradient(90deg, #3A506B 0 3px, transparent 3px 180px), repeating-linear-gradient(0deg, #3A506B 0 3px, transparent 3px 180px);
+        background-position: 40px 40px;
+      }
+      .l { position: absolute; transform-style: flat; }
+      .ten { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0B132B; filter: blur(22px); }
+      .lis { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 34px 40px; }
+      #A { left: 90px; top: 400px; width: 600px; height: 400px; }
+      #A .lis { background: var(--list); color: #0B132B; }
+      #cifra { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 170px; line-height: 1; letter-spacing: -0.04em; }
+      #podpis { margin-top: 8px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; }
+      #tochki { position: absolute; left: 40px; bottom: 34px; display: flex; gap: 18px; }
+      #tochki i { display: block; width: 50px; height: 50px; border-radius: 50%; border: 5px solid #0B132B; }
+      #tochki i.v { background: #0B132B; }
+      #B { left: 300px; top: 690px; width: 690px; height: 330px; }
+      #B .lis { background: #0B132B; border: 3px solid #19D1E6; box-shadow: 0 0 30px 3px #19D1E6, 0 0 80px 6px color-mix(in srgb, #19D1E6 40%, transparent), inset 0 0 40px 0 #052A3D; color: #FFFFFF; padding: 36px 44px; }
+      #citata { font-family: "PT Serif", serif; font-weight: 700; font-size: 46px; line-height: 1.18; color: #FFFFFF; }
+      #avtor { position: absolute; left: 44px; bottom: 30px; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 32px; color: #F4D6B0; }
+      #C { left: 90px; top: 1060px; width: 900px; height: 230px; }
+      #C .lis { background: var(--akcent); color: #0B132B; padding: 32px 44px; display: flex; align-items: center; }
+      #vyvod { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; }
+      #marks { position: absolute; left: 0; top: 0; width: 1080px; height: 1400px; overflow: visible; }
+      #marks path, #marks ellipse { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+      .mk { stroke: var(--marker); stroke-width: 9; }
+      .pn { stroke: var(--chernila); stroke-width: 6; }
+      #zagolovok { position: absolute; left: 90px; right: 90px; top: 190px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 66px; line-height: 1.04; letter-spacing: -0.02em; color: #FFFFFF; }
+      #istochnik { position: absolute; left: 90px; right: 90px; top: 1308px; font-family: "Caveat", cursive; font-weight: 700; font-size: 34px; color: #F4D6B0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="scena">
+        <div id="plane">
+          <div id="stol"></div>
+          <div class="l" id="A"><div class="ten"></div><div class="lis">
+            <div id="cifra" data-var-text="cifra">3 из 5</div>
+            <div id="podpis" data-var-text="podpis_cifry">по моей практике</div>
+            <div id="tochki"><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i></div>
+          </div></div>
+          <div class="l" id="B"><div class="lis">
+            <div id="citata" data-var-text="citata">Тревога громче всего говорит ночью, когда тихо.</div>
+            <div id="avtor" data-var-text="avtor_citaty">психолог, из моих заметок</div>
+          </div></div>
+          <div class="l" id="C"><div class="ten"></div><div class="lis"><div id="vyvod" data-var-text="vyvod">Сон — часть работы с тревогой</div></div></div>
+          <svg id="marks" viewBox="0 0 1080 1400" xmlns="http://www.w3.org/2000/svg">
+            <path class="mk" id="m1" pathLength="1" d="M 360 470 C 520 400, 640 470, 610 560 C 590 640, 200 640, 130 560 C 100 470, 240 410, 360 440"/>
+            <path class="mk" id="m2" pathLength="1" d="M 340 905 C 520 890, 700 920, 960 898"/>
+            <path class="pn" id="p1" pathLength="1" d="M 220 1015 C 130 1030, 110 1060, 140 1075"/>
+            <path class="pn" id="p2" pathLength="1" d="M 140 1075 L 138 1040 M 140 1075 L 172 1055"/>
+          </svg>
+        </div>
+      </div>
+      <div id="zagolovok" data-var-text="zagolovok">Что я вижу в практике про сон и тревогу</div>
+      <div id="istochnik" data-var-text="istochnik">Источник: наблюдения из моей практики</div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#plane", { rotationX: 30, rotationZ: -5, scale: 0.92, x: -20, y: 50 }, { rotationX: 8, rotationZ: 0.8, scale: 1.0, x: 10, y: 0, duration: 5.0, ease: "power2.inOut" }, 0);
+      tl.fromTo("#A", { z: 90 }, { z: 4, duration: 1.0, ease: "power3.out" }, 0);
+      tl.fromTo("#A .ten", { x: 40, y: 70, filter: "blur(40px)" }, { x: 10, y: 18, filter: "blur(14px)", duration: 1.0, ease: "power3.out" }, 0);
+      tl.fromTo("#m1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 1.0);
+      tl.fromTo("#B", { x: 1300, y: -80, z: 120, rotationZ: 14 }, { x: 0, y: 0, z: 6, rotationZ: 2.2, duration: 1.0, ease: "power3.out" }, 1.5);
+      tl.fromTo("#m2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 2.7);
+      tl.fromTo("#C", { x: -1300, y: 60, z: 120, rotationZ: -12 }, { x: 0, y: 0, z: 4, rotationZ: -0.6, duration: 1.0, ease: "power3.out" }, 3.0);
+      tl.fromTo("#C .ten", { x: 40, y: 70, filter: "blur(40px)" }, { x: 10, y: 18, filter: "blur(14px)", duration: 1.0, ease: "power3.out" }, 3.0);
+      tl.fromTo("#p1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 4.1);
+      tl.fromTo("#p2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 4.6);
+      tl.fromTo("#marks", { z: 12 }, { z: 12, duration: 0.01 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+  {"id":"zagolovok","type":"string","label":"Заголовок на блокноте","default":"Три признака, что вы на пределе","maxLength":40},
+  {"id":"punkt1","type":"string","label":"Пункт 1","default":"Просыпаюсь уже уставшим","maxLength":34},
+  {"id":"punkt2","type":"string","label":"Пункт 2","default":"Раздражает любая мелочь","maxLength":34},
+  {"id":"punkt3","type":"string","label":"Пункт 3","default":"Отдых не приносит сил","maxLength":34},
+  {"id":"pometka","type":"string","label":"Пометка от руки","default":"узнали себя? напишите","maxLength":24},
+  {"id":"fon","type":"color","label":"Фон","default":"#0b132b"},
+  {"id":"stol","type":"color","label":"Стол","default":"#1c2541"},
+  {"id":"ten","type":"color","label":"Тень","default":"#052a3d"},
+  {"id":"bumaga","type":"color","label":"Бумага","default":"#f4d6b0"},
+  {"id":"tekst","type":"color","label":"Текст на бумаге","default":"#0b132b"},
+  {"id":"linii","type":"color","label":"Линии блокнота","default":"#3a506b"},
+  {"id":"galochka","type":"color","label":"Галочки и пометка","default":"#d97706"},
+  {"id":"akcent2","type":"color","label":"Скрепка","default":"#19d1e6"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); overflow: hidden; perspective: 1700px; perspective-origin: 540px 800px; }
+      #mir { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+      #stol { position: absolute; left: -400px; top: -200px; width: 1880px; height: 2400px; background: var(--stol); }
+      #ten { position: absolute; left: 160px; top: 260px; width: 760px; height: 990px; background: var(--ten); box-shadow: 0 70px 90px 20px var(--ten), 0 0 140px 0 var(--galochka); }
+      #blok { position: absolute; left: 160px; top: 260px; width: 760px; height: 1000px; background: var(--bumaga); color: var(--tekst);
+        clip-path: polygon(0 0, 100% 0, 100% 96%, 94% 98.4%, 88% 96.4%, 81% 99%, 74% 97%, 66% 99.2%, 58% 96.8%, 50% 98.8%, 42% 96.6%, 34% 99%, 26% 97%, 18% 98.8%, 10% 96.6%, 4% 98.6%, 0 96.5%); }
+      #zag { position: absolute; left: 60px; top: 90px; width: 640px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; }
+      .lin { position: absolute; left: 40px; width: 680px; height: 3px; background: var(--linii); }
+      .pt { position: absolute; left: 60px; width: 650px; height: 150px; }
+      .kv { position: absolute; left: 0; top: 24px; width: 82px; height: 82px; border: 7px solid var(--tekst); border-radius: 12px; }
+      .tx { position: absolute; left: 124px; top: 10px; width: 520px; clip-path: inset(0 0 0 0); font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.14; }
+      .gal { position: absolute; left: -10px; top: -22px; width: 130px; height: 130px; overflow: visible; }
+      .gal path { fill: none; stroke: var(--galochka); stroke-width: 14; stroke-linecap: butt; stroke-linejoin: round; }
+      #pom { position: absolute; left: 70px; top: 835px; font-family: "Caveat", cursive; font-weight: 700; font-size: 84px; line-height: 1; color: var(--tekst); white-space: nowrap; }
+      #pomL { position: absolute; left: 66px; top: 920px; width: 520px; height: 10px; background: var(--galochka); transform-origin: 0 50%; }
+      #skr { position: absolute; left: 560px; top: 214px; width: 90px; height: 190px; overflow: visible; }
+      #skr path { fill: none; stroke: var(--akcent2); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="mir">
+        <div id="stol"></div>
+        <div id="ten"></div>
+        <div id="blok">
+          <div id="zag" data-var-text="zagolovok">Три признака, что вы на пределе</div>
+          <div class="lin" style="top:330px"></div><div class="lin" style="top:480px"></div><div class="lin" style="top:630px"></div><div class="lin" style="top:780px"></div>
+          <div class="pt" id="p1" style="top:340px"><div class="kv"></div><div class="tx" id="x1" data-var-text="punkt1">Просыпаюсь уже уставшим</div><svg class="gal" viewBox="0 0 100 100"><path id="g1" d="M16 52 L38 76 L90 14"/></svg></div>
+          <div class="pt" id="p2" style="top:490px"><div class="kv"></div><div class="tx" id="x2" data-var-text="punkt2">Раздражает любая мелочь</div><svg class="gal" viewBox="0 0 100 100"><path id="g2" d="M16 52 L38 76 L90 14"/></svg></div>
+          <div class="pt" id="p3" style="top:640px"><div class="kv"></div><div class="tx" id="x3" data-var-text="punkt3">Отдых не приносит сил</div><svg class="gal" viewBox="0 0 100 100"><path id="g3" d="M16 52 L38 76 L90 14"/></svg></div>
+          <div id="pom" data-var-text="pometka">узнали себя? напишите</div>
+          <div id="pomL"></div>
+        </div>
+        <svg id="skr" viewBox="0 0 90 190"><path d="M60 150 L60 40 Q60 10 40 10 Q20 10 20 40 L20 165 Q20 182 40 182 Q60 182 60 160 L60 60"/></svg>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // камера: блокнот лежит наклонённый, камера наезжает и выпрямляет взгляд
+      tl.fromTo("#mir", { z: -230, rotationX: 34, rotationZ: -4, transformOrigin: "540px 760px" },
+                        { z: 40, rotationX: 9, rotationZ: 1.5, transformOrigin: "540px 760px", duration: 4.6, ease: "power2.inOut" }, 0);
+      // галочки рисуются штрихом; до начала штрих спрятан (butt, длина в dashoffset)
+      ["g1", "g2", "g3"].forEach((id, i) => {
+        const p = document.getElementById(id), L = p.getTotalLength();
+        p.style.strokeDasharray = L + " " + (L + 5);
+        tl.fromTo("#" + id, { strokeDashoffset: L + 2 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 1.0 + i * 0.8);
+        tl.fromTo("#x" + (i + 1), { x: 0 }, { x: 10, duration: 0.25, ease: "sine.out" }, 1.0 + i * 0.8 + 0.4);
+      });
+      // пометка от руки пишется слева направо, подчёркивание тянется
+      tl.fromTo("#pom", { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: 0.9, ease: "power1.inOut" }, 3.5);
+      tl.fromTo("#pomL", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 4.3);
+      // скрепка падает на край и фиксируется
+      tl.fromTo("#skr", { y: -260, rotation: -18, transformOrigin: "50% 100%" }, { y: 0, rotation: 0, transformOrigin: "50% 100%", duration: 0.7, ease: "bounce.out" }, 4.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

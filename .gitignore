@@ -11,3 +11,8 @@ razrabotka/shrifty/
 razrabotka/*.json
 razrabotka/*.err
 .hyperframes/
+razrabotka/v2-test/
+razrabotka/karta-*/
+razrabotka/pilot-karta/
+razrabotka/test*/
+razrabotka/*.mp4

@@ -1,0 +1,92 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+  {"id":"stroka1","type":"string","label":"Строка 1","default":"Отдыхать —","maxLength":14},
+  {"id":"stroka2","type":"string","label":"Строка 2 (на оранжевой плашке)","default":"не лениться,","maxLength":14},
+  {"id":"stroka3","type":"string","label":"Строка 3","default":"а чинить себя","maxLength":14},
+  {"id":"podpis","type":"string","label":"Подпись внизу","default":"Из моей практики","maxLength":34},
+  {"id":"fon","type":"color","label":"Фон","default":"#0b132b"},
+  {"id":"setka","type":"color","label":"Линии сетки","default":"#3a506b"},
+  {"id":"tekst","type":"color","label":"Текст","default":"#ffffff"},
+  {"id":"tekst2","type":"color","label":"Подпись","default":"#f4d6b0"},
+  {"id":"plashka","type":"color","label":"Плашка и акцент","default":"#d97706"},
+  {"id":"akcent2","type":"color","label":"Круг и полоса","default":"#19d1e6"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); overflow: hidden; perspective: 1500px; perspective-origin: 540px 700px; }
+      #mir { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+      .lin { position: absolute; top: 0; width: 2px; height: 1920px; background: var(--setka); }
+      #kolco { position: absolute; left: 0; top: 0; width: 560px; height: 560px; border-radius: 50%; border: 36px solid var(--akcent2); box-shadow: 0 0 70px 6px var(--akcent2), inset 0 0 70px 6px var(--akcent2); }
+      #polosa { position: absolute; left: 118px; top: 1220px; width: 520px; height: 26px; background: var(--akcent2); }
+      #verti { position: absolute; left: 82px; top: 340px; width: 10px; height: 760px; background: var(--plashka); }
+      #blok { --fs: 110px; position: absolute; left: 118px; top: 340px; width: 880px; transform-style: preserve-3d; }
+      .ryad { position: relative; height: calc(var(--fs) * 1.04); margin-bottom: 10px; }
+      .maska { position: absolute; left: 0; top: 0; width: 880px; height: calc(var(--fs) * 1.04); clip-path: inset(0 -30px -40px -30px); }
+      .t { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: var(--fs); line-height: calc(var(--fs) * 1.04); letter-spacing: -0.03em; color: var(--tekst); }
+      #pl { position: absolute; left: -26px; top: 0; width: 852px; height: 100%; background: var(--plashka); transform-origin: 0 50%; }
+      #r2 .t { color: var(--fon); }
+      #podpis { position: absolute; left: 118px; top: 1130px; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--tekst2); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div id="mir">
+        <div class="lin" style="left:82px"></div>
+        <div class="lin" style="left:541px"></div>
+        <div class="lin" style="left:998px"></div>
+        <div id="kolco"></div>
+        <div id="polosa"></div>
+        <div id="verti"></div>
+        <div id="blok">
+          <div class="ryad" id="r1"><div class="maska"><div class="t" id="t1" data-var-text="stroka1">Отдыхать —</div></div></div>
+          <div class="ryad" id="r2"><div id="pl"></div><div class="maska"><div class="t" id="t2" data-var-text="stroka2">не лениться,</div></div></div>
+          <div class="ryad" id="r3"><div class="maska"><div class="t" id="t3" data-var-text="stroka3">а чинить себя</div></div></div>
+        </div>
+        <div id="podpis" data-var-text="podpis">Из моей практики</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // подгонка: самая длинная строка занимает всю ширину 880 px, размер общий для трёх строк
+      function fit() {
+        const ts = ["t1", "t2", "t3"].map((i) => document.getElementById(i));
+        const blok = document.getElementById("blok");
+        blok.style.setProperty("--fs", "100px");
+        let fs = 170;
+        ts.forEach((t) => { const w = t.offsetWidth; if (w > 0) fs = Math.min(fs, (800 / w) * 100); });
+        blok.style.setProperty("--fs", Math.max(80, Math.floor(fs)) + "px");
+      }
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener("hf-seek", fit);
+      const tl = gsap.timeline({ paused: true });
+      // камера: медленный наезд и поворот всего мира, потом покой
+      tl.fromTo("#mir", { z: -140, rotationY: 7, rotationX: -3, transformOrigin: "540px 700px" },
+                        { z: 30, rotationY: -7, rotationX: 4, transformOrigin: "540px 700px", duration: 4.2, ease: "power2.inOut" }, 0.4);
+      // строка 1 стоит с первого кадра, чуть оседает глубже по оси Z
+      tl.fromTo("#r1", { z: 60 }, { z: 0, duration: 1.4, ease: "power3.out" }, 0);
+      // строки 2 и 3: падают из-под маски и оседают
+      const pad = (id, t0) => tl.fromTo(id, { y: -260 }, { y: 0, duration: 0.95, ease: "back.out(2.4)" }, t0);
+      tl.fromTo("#pl", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power4.inOut" }, 0.9);
+      pad("#t2", 1.2);
+      pad("#t3", 2.0);
+      // подпись выезжает из-под маски снизу
+      tl.fromTo("#podpis", { clipPath: "inset(0 100% 0 0)", x: -40 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.8, ease: "power3.out" }, 2.9);
+      // геометрия живёт в своём ритме
+      tl.fromTo("#kolco", { x: 640, y: 1330, rotation: 0 }, { x: 470, y: 1250, rotation: 90, duration: 5.2, ease: "sine.inOut" }, 0);
+      tl.fromTo("#polosa", { scaleX: 0.2, transformOrigin: "0 50%" }, { scaleX: 1, transformOrigin: "0 50%", duration: 1.6, ease: "expo.out" }, 0.2);
+      tl.fromTo("#polosa", { x: 0 }, { x: 150, duration: 3.0, ease: "power1.inOut" }, 2.4);
+      tl.fromTo("#verti", { scaleY: 0.2, transformOrigin: "50% 0" }, { scaleY: 1, transformOrigin: "50% 0", duration: 1.8, ease: "power3.inOut" }, 0.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
