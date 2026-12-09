@@ -1,0 +1,72 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id":"zagolovok","type":"string","label":"Заголовок","default":"Как проходит работа со мной","maxLength":44},
+    {"id":"etap1","type":"string","label":"Шаг 1","default":"Знакомство","maxLength":22},
+    {"id":"opisanie1","type":"string","label":"Шаг 1, пояснение","default":"Разбираем запрос и решаем, подхожу ли я вам","maxLength":52},
+    {"id":"etap2","type":"string","label":"Шаг 2","default":"Работа","maxLength":22},
+    {"id":"opisanie2","type":"string","label":"Шаг 2, пояснение","default":"Встречи раз в неделю, темп выбираете вы","maxLength":52},
+    {"id":"etap3","type":"string","label":"Шаг 3","default":"Итог","maxLength":22},
+    {"id":"opisanie3","type":"string","label":"Шаг 3, пояснение","default":"Сверяем, что изменилось, и решаем, как дальше","maxLength":52},
+    {"id":"fon","type":"color","label":"Цвет фона","default":"#f4efe6"},
+    {"id":"akcent","type":"color","label":"Цвет линии и точек","default":"#b5523b"},
+    {"id":"tekst","type":"color","label":"Цвет текста","default":"#25221e"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+
+      #pyatno { position: absolute; left: 560px; top: -260px; width: 900px; height: 900px; border-radius: 50%; background: var(--akcent); opacity: 0.10; }
+
+      #zagolovok {
+        position: absolute; left: 110px; right: 110px; top: 300px;
+        font-family: "PT Serif", serif; font-weight: 700; font-size: 66px; line-height: 1.12;
+      }
+
+      #os { position: absolute; left: 160px; top: 630px; width: 8px; height: 640px; border-radius: 4px; background: var(--akcent); }
+
+      .shag { position: absolute; left: 110px; right: 90px; height: 210px; }
+      #shag1 { top: 610px; } #shag2 { top: 860px; } #shag3 { top: 1110px; }
+      .tochka {
+        position: absolute; left: 22px; top: 8px; width: 64px; height: 64px; border-radius: 50%;
+        background: var(--fon); border: 8px solid var(--akcent);
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: var(--akcent);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .okno { position: absolute; left: 130px; right: 0; top: 0; }
+      .nazv { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.1; }
+      .opis { margin-top: 14px; font-family: "PT Serif", serif; font-weight: 400; font-size: 38px; line-height: 1.25; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="pyatno"></div>
+      <div id="zagolovok" data-var-text="zagolovok">Как проходит работа со мной</div>
+      <div id="os"></div>
+      <div class="shag" id="shag1"><div class="tochka" id="tochka1">1</div><div class="okno"><div class="tekst-shaga" id="tekst1"><div class="nazv" data-var-text="etap1">Знакомство</div><div class="opis" data-var-text="opisanie1">Разбираем запрос и решаем, подхожу ли я вам</div></div></div></div>
+      <div class="shag" id="shag2"><div class="tochka" id="tochka2">2</div><div class="okno"><div class="tekst-shaga" id="tekst2"><div class="nazv" data-var-text="etap2">Работа</div><div class="opis" data-var-text="opisanie2">Встречи раз в неделю, темп выбираете вы</div></div></div></div>
+      <div class="shag" id="shag3"><div class="tochka" id="tochka3">3</div><div class="okno"><div class="tekst-shaga" id="tekst3"><div class="nazv" data-var-text="etap3">Итог</div><div class="opis" data-var-text="opisanie3">Сверяем, что изменилось, и решаем, как дальше</div></div></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 0–2.6 с: линия рисуется сверху вниз (заголовок виден с первого кадра)
+      tl.fromTo("#os", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 2.6, ease: "power1.inOut" }, 0.1);
+      // каждый шаг: точка встаёт, текст выезжает слева из-под края
+      [["#tochka1", "#tekst1", 0.15], ["#tochka2", "#tekst2", 1.0], ["#tochka3", "#tekst3", 1.85]].forEach(([t, x, s]) => {
+        tl.fromTo(t, { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, s);
+        tl.fromTo(x, { x: -40, clipPath: "inset(0 100% 0 0)" }, { x: 0, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, s + 0.15);
+      });
+      tl.fromTo("#pyatno", { scale: 0.9 }, { scale: 1.05, duration: 5, ease: "none" }, 0);
+      // 2.6–5 с: всё стоит
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

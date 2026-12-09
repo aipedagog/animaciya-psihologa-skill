@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.env
+*.zip
+razrabotka/test*/
+razrabotka/proba-*/
+razrabotka/prohod-*
+razrabotka/snap-*/
+razrabotka/renders/
+razrabotka/shrifty/
+razrabotka/*.json
+razrabotka/*.err
+.hyperframes/

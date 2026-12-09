@@ -1,0 +1,97 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id":"tema","type":"string","label":"Надпись сверху","default":"Что люди ищут ночью","maxLength":28},
+    {"id":"zapros","type":"string","label":"Запрос, который печатается","default":"почему я устаю даже после отпуска","maxLength":38},
+    {"id":"otvet1","type":"string","label":"Подсказка 1","default":"почему я устаю ничего не делая","maxLength":44},
+    {"id":"otvet2","type":"string","label":"Подсказка 2","default":"как понять, что это выгорание","maxLength":44},
+    {"id":"otvet3","type":"string","label":"Подсказка 3","default":"к кому идти, если нет сил","maxLength":44},
+    {"id":"vyvod","type":"string","label":"Вывод внизу","default":"Разбираю это в следующих постах","maxLength":36},
+    {"id":"fon","type":"color","label":"Цвет фона","default":"#3b3f8f"},
+    {"id":"akcent","type":"color","label":"Цвет плашки с выводом","default":"#ffd166"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /*SHRIFTY*/
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+      #svet {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 700px 700px at 20% 15%, rgba(255,255,255,0.18), rgba(0,0,0,0) 70%),
+                    radial-gradient(ellipse 800px 800px at 90% 90%, rgba(0,0,0,0.25), rgba(0,0,0,0) 70%);
+      }
+      #tema {
+        position: absolute; left: 110px; right: 110px; top: 270px;
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: #ffffff; opacity: 0.85;
+      }
+      #stroka {
+        position: absolute; left: 90px; width: 900px; top: 360px; height: 140px; border-radius: 70px;
+        background: rgba(255,255,255,0.96); box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        display: flex; align-items: center; padding: 0 48px;
+      }
+      #lupa { width: 54px; height: 54px; flex: none; margin-right: 26px; }
+      #lupa circle, #lupa line { fill: none; stroke: #6b6f80; stroke-width: 6; stroke-linecap: round; }
+      #zapros-tekst {
+        font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 37px; color: #1e2030; white-space: nowrap;
+      }
+      #kursor { display: inline-block; width: 4px; height: 50px; margin-left: 4px; background: #1e2030; vertical-align: -8px; }
+
+      .podskazka {
+        position: absolute; left: 90px; width: 900px; height: 150px; border-radius: 28px;
+        background: rgba(255,255,255,0.90); display: flex; align-items: center; padding: 0 44px;
+        font-family: "PT Serif", serif; font-weight: 400; font-size: 42px; color: #1e2030; line-height: 1.15;
+      }
+      .podskazka svg { width: 40px; height: 40px; flex: none; margin-right: 26px; }
+      .podskazka svg path { fill: none; stroke: #8a8ea0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      #p1 { top: 560px; } #p2 { top: 740px; } #p3 { top: 920px; }
+
+      #vyvod-okno { position: absolute; left: 90px; right: 90px; top: 1140px; height: 130px; display: flex; justify-content: center; }
+      #vyvod {
+        background: var(--akcent); color: #1e2030; border-radius: 22px; padding: 0 44px; height: 120px;
+        display: flex; align-items: center;
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 42px; white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="svet"></div>
+      <div id="tema" data-var-text="tema">Что люди ищут ночью</div>
+      <div id="stroka">
+        <svg id="lupa" viewBox="0 0 54 54"><circle cx="23" cy="23" r="17" /><line x1="36" y1="36" x2="50" y2="50" /></svg>
+        <span id="zapros-tekst"><span id="zapros" data-var-text="zapros">почему я устаю даже после отпуска</span><span id="kursor"></span></span>
+      </div>
+      <div class="podskazka" id="p1"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet1">почему я устаю ничего не делая</span></div>
+      <div class="podskazka" id="p2"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet2">как понять, что это выгорание</span></div>
+      <div class="podskazka" id="p3"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet3">к кому идти, если нет сил</span></div>
+      <div id="vyvod-okno"><div id="vyvod" data-var-text="vyvod">Разбираю это в следующих постах</div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const z = document.getElementById("zapros");
+      const polnyy = z.textContent;
+      const nabor = { n: 0 };
+      const pokazat = () => { z.textContent = polnyy.slice(0, Math.round(nabor.n)); };
+
+      // 0–1.5 с: запрос печатается (строка поиска и надпись видны с первого кадра)
+      tl.fromTo(nabor, { n: 0 }, { n: polnyy.length, duration: 1.5, ease: "none", onUpdate: pokazat, onComplete: pokazat }, 0);
+      // курсор мигает конечное число раз
+      tl.fromTo("#kursor", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", repeat: 9, yoyo: true }, 1.5);
+      // 1.6–2.6 с: подсказки выпадают из строки по одной
+      ["#p1", "#p2", "#p3"].forEach((s, i) => {
+        tl.fromTo(s, { y: -60, clipPath: "inset(0 0 100% 0 round 28px)" }, { y: 0, clipPath: "inset(0 0 0% 0 round 28px)", duration: 0.5, ease: "power3.out" }, 1.6 + i * 0.3);
+      });
+      // 2.8–3.3 с: вывод
+      tl.fromTo("#vyvod", { scale: 0.6, clipPath: "inset(0 50% 0 50% round 22px)" }, { scale: 1, clipPath: "inset(0 0% 0 0% round 22px)", duration: 0.5, ease: "back.out(1.6)" }, 2.8);
+      pokazat();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

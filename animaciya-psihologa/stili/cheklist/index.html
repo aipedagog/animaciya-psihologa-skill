@@ -1,0 +1,82 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id":"zagolovok","type":"string","label":"Заголовок списка","default":"Три признака, что вы на пределе","maxLength":44},
+    {"id":"punkt1","type":"string","label":"Пункт 1","default":"Раздражают даже близкие","maxLength":34},
+    {"id":"punkt2","type":"string","label":"Пункт 2","default":"Сон не восстанавливает","maxLength":34},
+    {"id":"punkt3","type":"string","label":"Пункт 3","default":"Радует только «ничего не делать»","maxLength":34},
+    {"id":"pometka","type":"string","label":"Пометка от руки внизу","default":"узнали себя? пишите","maxLength":26},
+    {"id":"fon","type":"color","label":"Цвет фона","default":"#7d8f69"},
+    {"id":"chernila","type":"color","label":"Цвет галочек и пометки","default":"#c2412d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+      #svet { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1000px at 50% 42%, rgba(255,255,255,0.14), rgba(0,0,0,0) 70%); }
+
+      #kartochka {
+        position: absolute; left: 110px; width: 860px; top: 250px;
+        background: #fbf8f1; border-radius: 10px; padding: 70px 70px 40px 70px; color: #1d1b18;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.28), 0 8px 18px rgba(0,0,0,0.18);
+        background-image: repeating-linear-gradient(#fbf8f1 0 86px, #e6e0d4 86px 89px);
+        background-position: 0 40px;
+      }
+      #zagolovok { font-family: "PT Serif", serif; font-weight: 700; font-size: 60px; line-height: 1.12; margin-bottom: 40px; }
+      .punkt { position: relative; display: flex; align-items: center; min-height: 140px; }
+      .kvadrat { position: relative; flex: none; width: 70px; height: 70px; border: 6px solid #1d1b18; border-radius: 10px; margin-right: 36px; }
+      .galka { position: absolute; left: -6px; top: -26px; width: 100px; height: 100px; overflow: visible; }
+      .galka path { fill: none; stroke: var(--chernila); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+      .tekst-punkta { font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; }
+
+      #pometka {
+        position: relative; margin: 26px 0 0 120px; white-space: nowrap; display: inline-block;
+        font-family: "Caveat", cursive; font-weight: 700; font-size: 82px; color: var(--chernila);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="svet"></div>
+      <div id="kartochka">
+        <div id="zagolovok" data-var-text="zagolovok">Три признака, что вы на пределе</div>
+        <div class="punkt"><div class="kvadrat"><svg class="galka" viewBox="0 0 100 100" data-layout-ignore><path id="g1" d="M 14 52 L 40 80 L 92 8" /></svg></div><div class="tekst-punkta" data-var-text="punkt1">Раздражают даже близкие</div></div>
+        <div class="punkt"><div class="kvadrat"><svg class="galka" viewBox="0 0 100 100" data-layout-ignore><path id="g2" d="M 14 52 L 40 80 L 92 8" /></svg></div><div class="tekst-punkta" data-var-text="punkt2">Сон не восстанавливает</div></div>
+        <div class="punkt"><div class="kvadrat"><svg class="galka" viewBox="0 0 100 100" data-layout-ignore><path id="g3" d="M 14 52 L 40 80 L 92 8" /></svg></div><div class="tekst-punkta" data-var-text="punkt3">Радует только «ничего не делать»</div></div>
+        <div id="pometka" data-var-text="pometka">узнали себя? пишите</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // кадр 0: карточка с пунктами уже видна, она чуть повёрнута и выпрямляется
+      tl.fromTo("#kartochka", { rotation: -4, y: 40, transformOrigin: "50% 50%" }, { rotation: 0, y: 0, duration: 1.0, ease: "power3.out" }, 0);
+      // галочки рисуются от руки по одной
+      ["#g1", "#g2", "#g3"].forEach((s, i) => {
+        const p = document.querySelector(s);
+        const d = p.getTotalLength();
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.9 + i * 0.55);
+        tl.fromTo(s, { strokeDasharray: d, strokeDashoffset: d }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.in" }, 0.9 + i * 0.55);
+      });
+      // пометка пишется слева направо
+      tl.fromTo("#pometka", { clipPath: "inset(0 100% 0 0)", rotation: -4 }, { clipPath: "inset(0 0% 0 0)", rotation: -4, duration: 0.6, ease: "power1.out" }, 2.7);
+      // 3.3–5 с: всё стоит
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

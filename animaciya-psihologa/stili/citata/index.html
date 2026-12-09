@@ -1,0 +1,162 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id":"istochnik","type":"string","label":"Откуда статья (над заголовком)","default":"Заметки психолога","maxLength":40},
+    {"id":"zagolovok","type":"string","label":"Заголовок статьи","default":"Почему отдых не помогает, когда вы выгорели","maxLength":70},
+    {"id":"avtor","type":"string","label":"Автор","default":"Анна Светлова, психолог","maxLength":40},
+    {"id":"stroka","type":"string","label":"Главная строка (её выделит маркер)","default":"Отдых возвращает силы, но не возвращает смысл.","maxLength":90},
+    {"id":"pometka","type":"string","label":"Пометка от руки","default":"сохраните себе","maxLength":24},
+    {"id":"fon","type":"color","label":"Цвет фона","default":"#2f4a43"},
+    {"id":"marker","type":"color","label":"Цвет маркера","default":"#f3d34a"},
+    {"id":"chernila","type":"color","label":"Цвет пометки","default":"#c2412d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); }
+
+      /* Стол: мягкое пятно света, чтобы фон не был плоским */
+      #stol {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 900px 1100px at 50% 40%, rgba(255,255,255,0.10), rgba(0,0,0,0) 70%),
+                    radial-gradient(ellipse 1400px 900px at 50% 110%, rgba(0,0,0,0.35), rgba(0,0,0,0) 70%);
+      }
+
+      /* Сцена с перспективой: лист лежит на столе и поднимается к камере */
+      #scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1800px; }
+      #kamera { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      #list {
+        position: absolute; left: 110px; top: 240px; width: 860px;
+        background: #fbf8f1;
+        border-radius: 6px;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.35), 0 8px 18px rgba(0,0,0,0.25);
+        padding: 64px 70px 74px 70px;
+        color: #1d1b18;
+      }
+
+      #istochnik {
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 31px;
+        letter-spacing: 0.16em; text-transform: uppercase; color: #6d665c;
+        padding-bottom: 22px; border-bottom: 3px solid #1d1b18;
+      }
+      #zagolovok {
+        margin-top: 34px;
+        font-family: "PT Serif", serif; font-weight: 700; font-size: 62px; line-height: 1.12;
+        letter-spacing: -0.01em;
+      }
+      #avtor {
+        margin-top: 26px;
+        font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 31px; color: #6d665c;
+      }
+
+      .polosa { height: 18px; border-radius: 9px; background: #e3ddd1; margin-top: 26px; }
+
+      #abzac { margin-top: 40px; }
+      #stroka-blok { margin: 34px 0 8px 0; }
+      #stroka {
+        font-family: "PT Serif", serif; font-weight: 400; font-size: 46px; line-height: 1.32;
+        background-image: linear-gradient(var(--marker), var(--marker));
+        background-repeat: no-repeat;
+        background-position: 0 88%;
+        background-size: 0% 62%;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+        padding: 0 6px;
+      }
+
+      /* Пометка от руки */
+      #pometka-blok {
+        position: absolute; left: 300px; top: 945px; width: 640px; height: 200px;
+      }
+      #pometka {
+        position: absolute; left: 130px; top: 60px;
+        font-family: "Caveat", cursive; font-weight: 700; font-size: 84px; color: var(--chernila);
+        transform: rotate(-6deg); white-space: nowrap;
+      }
+      #strelka { position: absolute; left: 0; top: 0; width: 120px; height: 90px; overflow: visible; }
+      #strelka path { fill: none; stroke: var(--chernila); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="stol"></div>
+      <div id="scena">
+        <div id="kamera">
+          <div id="list" data-layout-allow-overflow>
+            <div id="istochnik" data-var-text="istochnik">Заметки психолога</div>
+            <div id="zagolovok" data-var-text="zagolovok">Почему отдых не помогает, когда вы выгорели</div>
+            <div id="avtor" data-var-text="avtor">Анна Светлова, психолог</div>
+            <div id="abzac">
+              <div class="polosa" style="width: 100%"></div>
+              <div class="polosa" style="width: 94%"></div>
+              <div class="polosa" style="width: 98%"></div>
+              <div id="stroka-blok"><span id="stroka" data-var-text="stroka">Отдых возвращает силы, но не возвращает смысл.</span></div>
+              <div class="polosa" style="width: 97%"></div>
+              <div class="polosa" style="width: 88%"></div>
+              <div class="polosa" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="pometka-blok">
+        <svg id="strelka" viewBox="0 0 120 90" data-layout-ignore><path id="strelka-put" d="M 110 70 C 80 60, 40 40, 14 10 M 14 10 L 16 38 M 14 10 L 40 14" /></svg>
+        <div id="pometka" data-var-text="pometka">сохраните себе</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // 0–1.1 с: лист поднимается со стола и выпрямляется (на первом кадре он уже виден)
+      tl.fromTo("#list",
+        { rotationX: 24, y: 70, scale: 0.93, transformOrigin: "50% 100%" },
+        { rotationX: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.out" }, 0);
+
+      // 0.9–1.8 с: маркер проводит по главной строке
+      tl.fromTo("#stroka",
+        { backgroundSize: "0% 62%" },
+        { backgroundSize: "100% 62%", duration: 0.9, ease: "power1.inOut" }, 0.9);
+
+      // 1.8–3.0 с: камера наезжает на выделенную строку
+      tl.fromTo("#kamera",
+        { scale: 1, y: 0, transformOrigin: "50% 50%" },
+        { scale: 1.2, y: -40, duration: 1.2, ease: "power3.inOut" }, 1.8);
+
+      // 2.85–3.4 с: стрелка рисуется от руки, потом пометка
+      const put = document.getElementById("strelka-put");
+      const dlina = put.getTotalLength();
+      tl.fromTo("#strelka-put",
+        { strokeDasharray: dlina, strokeDashoffset: dlina },
+        { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 2.85);
+      tl.fromTo("#pometka",
+        { clipPath: "inset(0 100% 0 0)", rotation: -6 },
+        { clipPath: "inset(0 0% 0 0)", rotation: -6, duration: 0.45, ease: "power2.out" }, 2.95);
+
+      // 3.4–5 с: всё стоит, последний кадр читается
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
