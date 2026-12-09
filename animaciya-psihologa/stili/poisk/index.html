@@ -2,16 +2,20 @@
 <html
   lang="ru"
   data-composition-variables='[
-    {"id":"tema","type":"string","label":"Надпись сверху","default":"Что люди ищут ночью","maxLength":28},
-    {"id":"zapros","type":"string","label":"Запрос, который печатается","default":"почему я устаю даже после отпуска","maxLength":38},
-    {"id":"otvet1","type":"string","label":"Подсказка 1","default":"почему я устаю ничего не делая","maxLength":44},
-    {"id":"otvet2","type":"string","label":"Подсказка 2","default":"как понять, что это выгорание","maxLength":44},
-    {"id":"otvet3","type":"string","label":"Подсказка 3","default":"к кому идти, если нет сил","maxLength":44},
-    {"id":"vyvod","type":"string","label":"Вывод внизу","default":"Разбираю это в следующих постах","maxLength":36},
-    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#5bc0de"},
-    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#b3cdd7"},
-    {"id":"akcent","type":"color","label":"Цвет плашки с выводом","default":"#d97706"}
-  ]'
+  {"id":"tema","type":"string","label":"Заголовок сверху","default":"Что люди ищут ночью","maxLength":28},
+  {"id":"zapros","type":"string","label":"Запрос в строке поиска","default":"почему я устаю даже после отпуска","maxLength":38},
+  {"id":"otvet1","type":"string","label":"Подсказка 1","default":"Усталость копится не только от работы","maxLength":44},
+  {"id":"otvet2","type":"string","label":"Подсказка 2","default":"Отдых без тишины внутри не лечит","maxLength":44},
+  {"id":"otvet3","type":"string","label":"Подсказка 3","default":"Организму нужен ритм, а не рывок","maxLength":44},
+  {"id":"vyvod","type":"string","label":"Вывод на оранжевой плашке","default":"Начните с сна и границ","maxLength":36},
+  {"id":"fon","type":"color","label":"Фон","default":"#0b132b"},
+  {"id":"fon2","type":"color","label":"Стекло (тёмное)","default":"#1c2541"},
+  {"id":"svet1","type":"color","label":"Свет (бирюза)","default":"#19d1e6"},
+  {"id":"svet3","type":"color","label":"Второй свет (голубой)","default":"#5bc0de"},
+  {"id":"svet2","type":"color","label":"Акцент (оранжевый)","default":"#d97706"},
+  {"id":"tekst","type":"color","label":"Текст","default":"#ffffff"},
+  {"id":"tekst2","type":"color","label":"Значок и подписи","default":"#f4d6b0"}
+]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -30,77 +34,80 @@
       @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); }
-      #svet {
-        position: absolute; inset: 0;
-        background: radial-gradient(ellipse 700px 700px at 20% 15%, rgba(255,255,255,0.18), rgba(0,0,0,0) 70%),
-                    radial-gradient(ellipse 800px 800px at 90% 90%, rgba(5,42,61,0.08), rgba(0,0,0,0) 70%);
-      }
-      #tema {
-        position: absolute; left: 110px; right: 110px; top: 270px;
-        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em;
-        text-transform: uppercase; color: #0b132b; opacity: 0.85;
-      }
-      #stroka {
-        position: absolute; left: 90px; width: 900px; top: 360px; height: 140px; border-radius: 70px;
-        background: rgba(255,255,255,0.96); box-shadow: 0 30px 60px rgba(0,0,0,0.25);
-        display: flex; align-items: center; padding: 0 48px;
-      }
-      #lupa { width: 54px; height: 54px; flex: none; margin-right: 26px; }
-      #lupa circle, #lupa line { fill: none; stroke: #6b6f80; stroke-width: 6; stroke-linecap: round; }
-      #zapros-tekst {
-        font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 37px; color: #1e2030; white-space: nowrap;
-      }
-      #kursor { display: inline-block; width: 4px; height: 50px; margin-left: 4px; background: #1e2030; vertical-align: -8px; }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); overflow: hidden; font-family: "Montserrat", sans-serif; }
 
-      .podskazka {
-        position: absolute; left: 90px; width: 900px; height: 150px; border-radius: 28px;
-        background: rgba(255,255,255,0.92); box-shadow: 0 14px 34px rgba(5,42,61,0.14); display: flex; align-items: center; padding: 0 44px;
-        font-family: "PT Serif", serif; font-weight: 400; font-size: 42px; color: #1e2030; line-height: 1.15;
-      }
-      .podskazka svg { width: 40px; height: 40px; flex: none; margin-right: 26px; }
-      .podskazka svg path { fill: none; stroke: #8a8ea0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-      #p1 { top: 560px; } #p2 { top: 740px; } #p3 { top: 920px; }
+      .pyatno { position: absolute; border-radius: 50%; }
+      #p1 { left: -250px; top: 250px; width: 1100px; height: 1100px; background: radial-gradient(circle, color-mix(in srgb, var(--svet1) 75%, transparent) 0%, color-mix(in srgb, var(--svet1) 0%, transparent) 66%); }
+      #p2 { left: 300px; top: 800px; width: 1100px; height: 1100px; background: radial-gradient(circle, color-mix(in srgb, var(--svet3) 70%, transparent) 0%, color-mix(in srgb, var(--svet3) 0%, transparent) 66%); }
 
-      #vyvod-okno { position: absolute; left: 90px; right: 90px; top: 1140px; height: 130px; display: flex; justify-content: center; }
-      #vyvod {
-        background: var(--akcent); color: #1e2030; border-radius: 22px; padding: 0 44px; height: 120px;
-        display: flex; align-items: center;
-        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 42px; white-space: nowrap;
-      }
+      #tema { position: absolute; left: 90px; right: 90px; top: 185px; font-weight: 700; font-size: 100px; line-height: 0.98; letter-spacing: -0.04em; }
+      #mir { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 800px; }
+
+      /* строка поиска: ребристое стекло, свет изнутри */
+      #stroka { position: absolute; left: 90px; top: 470px; width: 900px; height: 130px; border-radius: 65px; overflow: hidden;
+        border: 2px solid var(--svet1);
+        background:
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--svet1) 0%, transparent) 0 16px, color-mix(in srgb, var(--svet1) 30%, transparent) 16px 19px),
+          linear-gradient(180deg, var(--fon2) 0%, var(--fon) 100%);
+        box-shadow: 0 0 80px 6px color-mix(in srgb, var(--svet1) 75%, transparent), inset 0 0 50px -8px var(--svet1); }
+      #lupa { position: absolute; left: 44px; top: 36px; width: 46px; height: 46px; border-radius: 50%; border: 6px solid var(--tekst2); }
+      #lupa i { position: absolute; left: 36px; top: 38px; width: 24px; height: 7px; border-radius: 4px; background: var(--tekst2); transform: rotate(45deg); }
+      #zapw { position: absolute; left: 124px; top: 0; height: 130px; display: flex; align-items: center; }
+      #zapin { position: relative; display: inline-block; white-space: nowrap; font-weight: 700; font-size: 32px; line-height: 1; }
+      #kursor { position: absolute; top: -8px; bottom: -8px; left: 0; width: 100%; }
+      #kursor i { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--svet2); box-shadow: 0 0 10px 0 var(--svet2); }
+
+      .podskazka { position: absolute; left: 130px; width: 820px; height: 150px; border-radius: 36px; padding: 0 44px; display: flex; align-items: center;
+        font-weight: 700; font-size: 34px; line-height: 1.15;
+        border: 2px solid color-mix(in srgb, var(--svet1) 80%, transparent);
+        background:
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--svet1) 0%, transparent) 0 16px, color-mix(in srgb, var(--svet1) 16%, transparent) 16px 18px),
+          linear-gradient(160deg, var(--fon2) 0%, var(--fon) 100%);
+        box-shadow: 0 30px 50px -10px var(--fon), 0 0 46px 0 color-mix(in srgb, var(--svet1) 55%, transparent), inset 0 0 36px -14px var(--svet1); }
+      #a1 { top: 640px; } #a2 { top: 810px; } #a3 { top: 980px; }
+
+      #vyvod { position: absolute; left: 90px; top: 1165px; width: 900px; height: 160px; border-radius: 40px; padding: 0 48px; display: flex; align-items: center;
+        background: var(--svet2); color: var(--fon); font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em;
+        box-shadow: 0 0 20px 0 var(--svet2); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
-      <div id="svet"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <div class="pyatno" id="p1"></div>
+      <div class="pyatno" id="p2"></div>
       <div id="tema" data-var-text="tema">Что люди ищут ночью</div>
-      <div id="stroka">
-        <svg id="lupa" viewBox="0 0 54 54"><circle cx="23" cy="23" r="17" /><line x1="36" y1="36" x2="50" y2="50" /></svg>
-        <span id="zapros-tekst"><span id="zapros" data-var-text="zapros">почему я устаю даже после отпуска</span><span id="kursor"></span></span>
+      <div id="mir">
+        <div id="stroka">
+          <div id="lupa"><i></i></div>
+          <div id="zapw"><div id="zapin"><span id="zap" data-var-text="zapros">почему я устаю даже после отпуска</span><div id="kursor"><i></i></div></div></div>
+        </div>
+        <div class="podskazka" id="a1" data-var-text="otvet1">Усталость копится не только от работы</div>
+        <div class="podskazka" id="a2" data-var-text="otvet2">Отдых без тишины внутри не лечит</div>
+        <div class="podskazka" id="a3" data-var-text="otvet3">Организму нужен ритм, а не рывок</div>
+        <div id="vyvod" data-var-text="vyvod">Начните с сна и границ</div>
       </div>
-      <div class="podskazka" id="p1"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet1">почему я устаю ничего не делая</span></div>
-      <div class="podskazka" id="p2"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet2">как понять, что это выгорание</span></div>
-      <div class="podskazka" id="p3"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M22 12 L30 20 L22 28" /></svg><span data-var-text="otvet3">к кому идти, если нет сил</span></div>
-      <div id="vyvod-okno"><div id="vyvod" data-var-text="vyvod">Разбираю это в следующих постах</div></div>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const z = document.getElementById("zapros");
-      const polnyy = z.textContent;
-      const nabor = { n: 0 };
-      const pokazat = () => { z.textContent = polnyy.slice(0, Math.round(nabor.n)); };
-
-      // 0–1.5 с: запрос печатается (строка поиска и надпись видны с первого кадра)
-      tl.fromTo(nabor, { n: 0 }, { n: polnyy.length, duration: 1.5, ease: "none", onUpdate: pokazat, onComplete: pokazat }, 0);
-      // курсор мигает конечное число раз
-      tl.fromTo("#kursor", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", repeat: 9, yoyo: true }, 1.5);
-      // 1.6–2.6 с: подсказки выпадают из строки по одной
-      ["#p1", "#p2", "#p3"].forEach((s, i) => {
-        tl.fromTo(s, { y: -60, clipPath: "inset(0 0 100% 0 round 28px)" }, { y: 0, clipPath: "inset(0 0 0% 0 round 28px)", duration: 0.5, ease: "power3.out" }, 1.6 + i * 0.3);
+      const ALL = "inset(-300px -300px -300px -300px)";
+      // камера: медленный наезд и лёгкий сдвиг
+      tl.fromTo("#mir", { scale: 1, y: 0 }, { scale: 1.04, y: -14, duration: 6, ease: "sine.inOut" }, 0);
+      // печать запроса по буквам
+      tl.fromTo("#zap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "steps(33)" }, 0.3);
+      tl.fromTo("#kursor", { xPercent: -100 }, { xPercent: 0, duration: 1.4, ease: "steps(33)" }, 0.3);
+      // курсор мигает три раза и гаснет
+      [1.8, 2.15, 2.5].forEach((t, i) => {
+        tl.fromTo("#kursor i", { scaleY: 1 }, { scaleY: 0, duration: 0.01, ease: "none", immediateRender: i === 0 }, t);
+        tl.fromTo("#kursor i", { scaleY: 0 }, { scaleY: 1, duration: 0.01, ease: "none", immediateRender: false }, t + 0.17);
       });
-      // 2.8–3.3 с: вывод
-      tl.fromTo("#vyvod", { scale: 0.6, clipPath: "inset(0 50% 0 50% round 22px)" }, { scale: 1, clipPath: "inset(0 0% 0 0% round 22px)", duration: 0.5, ease: "back.out(1.6)" }, 2.8);
-      pokazat();
+      // подсказки выпадают из строки: рёбра разворачиваются сверху вниз
+      [["#a1", 1.9], ["#a2", 2.3], ["#a3", 2.7]].forEach(([s, t]) => {
+        tl.fromTo(s, { y: -120, rotationX: -55, transformPerspective: 900, transformOrigin: "50% 0%", clipPath: "inset(0% 0% 100% 0%)" },
+                     { y: 0, rotationX: 0, transformPerspective: 900, clipPath: ALL, duration: 0.75, ease: "power3.out", immediateRender: false }, t);
+      });
+      // оранжевая плашка-вывод
+      tl.fromTo("#vyvod", { y: 90, clipPath: "inset(100% -300px 0% -300px)" }, { y: 0, clipPath: ALL, duration: 0.7, ease: "power4.out", immediateRender: false }, 3.3);
       window.__timelines["main"] = tl;
     </script>
   </body>

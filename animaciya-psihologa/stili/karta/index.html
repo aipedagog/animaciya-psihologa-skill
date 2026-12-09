@@ -1,0 +1,293 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+  {
+    "id": "zagolovok",
+    "type": "string",
+    "label": "Заголовок сверху",
+    "default": "Как дойти до кабинета",
+    "maxLength": 32
+  },
+  {
+    "id": "otkuda",
+    "type": "string",
+    "label": "Откуда (подпись у начала маршрута)",
+    "default": "Метро «Геологическая»",
+    "maxLength": 26
+  },
+  {
+    "id": "kuda",
+    "type": "string",
+    "label": "Куда (на карточке)",
+    "default": "Кабинет, ул. Ленина, 5",
+    "maxLength": 28
+  },
+  {
+    "id": "vremya",
+    "type": "string",
+    "label": "Время в пути",
+    "default": "7 минут пешком",
+    "maxLength": 18
+  },
+  {
+    "id": "fon",
+    "type": "color",
+    "label": "Земля",
+    "default": "#0b132b"
+  },
+  {
+    "id": "ulicy",
+    "type": "color",
+    "label": "Улицы",
+    "default": "#3a506b"
+  },
+  {
+    "id": "steny",
+    "type": "color",
+    "label": "Стены домов",
+    "default": "#0b132b"
+  },
+  {
+    "id": "kryshi",
+    "type": "color",
+    "label": "Крыши",
+    "default": "#1c2541"
+  },
+  {
+    "id": "marshrut",
+    "type": "color",
+    "label": "Маршрут и метка",
+    "default": "#d97706"
+  },
+  {
+    "id": "akcent2",
+    "type": "color",
+    "label": "Второй акцент (начало пути)",
+    "default": "#19d1e6"
+  },
+  {
+    "id": "tekst",
+    "type": "color",
+    "label": "Текст",
+    "default": "#ffffff"
+  },
+  {
+    "id": "tekst2",
+    "type": "color",
+    "label": "Подписи на карточке",
+    "default": "#f4d6b0"
+  }
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 400; src: url("assets/fonts/pt-serif-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "PT Serif"; font-weight: 700; src: url("assets/fonts/pt-serif-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 400; src: url("assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+      #scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+
+      #zagolovok {
+        position: absolute; left: 80px; right: 80px; top: 200px;
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 104px; line-height: 0.98; letter-spacing: -0.035em;
+        color: var(--tekst);
+      }
+
+      /* Метки над картой: стекло со светом */
+      .metka-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .metka {
+        position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+        padding: 16px 26px; border-radius: 22px;
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: var(--tekst);
+        background: rgba(255,255,255,0.12);
+        border: 2px solid rgba(255,255,255,0.45);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      #metka-a .metka { box-shadow: 0 0 46px 6px var(--akcent2); }
+
+      /* Карточка времени в пути: стекло, подсвеченное маршрутом */
+      #kartochka {
+        position: absolute; left: 90px; right: 90px; top: 1050px; height: 250px;
+        border-radius: 36px; padding: 40px 48px;
+        background: linear-gradient(160deg, rgba(255,255,255,0.20) 0%, rgba(11,19,43,0.45) 65%);
+        border: 2px solid rgba(255,255,255,0.65);
+        backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
+        box-shadow: 0 0 34px 3px var(--akcent2), 0 0 90px 6px color-mix(in srgb, var(--akcent2) 45%, transparent);
+      }
+      #vremya { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 84px; line-height: 1; color: var(--marshrut); }
+      #kuda { margin-top: 22px; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 38px; color: var(--tekst2); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <canvas id="scena" width="1080" height="1920"></canvas>
+      <div id="zagolovok" data-var-text="zagolovok">Как дойти до кабинета</div>
+      <div class="metka-pos" id="metka-a"><div class="metka" data-var-text="otkuda">Метро «Геологическая»</div></div>
+      <div id="kartochka">
+        <div id="vremya" data-var-text="vremya">7 минут пешком</div>
+        <div id="kuda" data-var-text="kuda">Кабинет, ул. Ленина, 5</div>
+      </div>
+    </div>
+
+    <script>
+      // Готовность сцены: рендер ждёт, пока загрузится Three.js и построится город
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.karta = new Promise((r) => { window.__kartaGotova = r; });
+
+      const tl = gsap.timeline({ paused: true });
+      // заголовок стоит с первого кадра; метка начала пути видна сразу
+      tl.fromTo("#zagolovok", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      // карточка поднимается, когда маршрут дошёл до кабинета
+      tl.fromTo("#kartochka", { y: 120, clipPath: "inset(100% -300px 0% -300px)" }, { y: 0, clipPath: "inset(-300px -300px -300px -300px)", duration: 0.6, ease: "power3.out" }, 3.55);
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+      const per = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const css = getComputedStyle(document.documentElement);
+      const cvet = (id, zap) => per[id] || css.getPropertyValue("--" + id).trim() || zap;
+      const C = {
+        fon: cvet("fon", "#0b132b"), ulicy: cvet("ulicy", "#1c2541"), steny: cvet("steny", "#1c2541"),
+        kryshi: cvet("kryshi", "#3a506b"), marshrut: cvet("marshrut", "#d97706"), akcent2: cvet("akcent2", "#5bc0de"),
+      };
+
+      const canvas = document.getElementById("scena");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(C.fon);
+      const camera = new THREE.PerspectiveCamera(38, 1080 / 1920, 1, 2000);
+
+      // Город: сетка кварталов, высоты от зерна, а не от Math.random
+      let zerno = 20261209;
+      const slych = () => { zerno |= 0; zerno = (zerno + 0x6d2b79f5) | 0; let t = Math.imul(zerno ^ (zerno >>> 15), 1 | zerno); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const S = 14, KV = 10; // шаг сетки и размер квартала
+      const zemlya = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ color: C.fon }));
+      zemlya.rotation.x = -Math.PI / 2; scene.add(zemlya);
+      const ulMat = new THREE.MeshBasicMaterial({ color: C.ulicy });
+      for (let i = -12; i <= 12; i++) {
+        const a = new THREE.Mesh(new THREE.PlaneGeometry(4, 360), ulMat); a.rotation.x = -Math.PI / 2; a.position.set(i * S, 0.02, 0); scene.add(a);
+        const b = new THREE.Mesh(new THREE.PlaneGeometry(360, 4), ulMat); b.rotation.x = -Math.PI / 2; b.position.set(0, 0.02, i * S); scene.add(b);
+      }
+      const matDom = [C.steny, C.steny, C.kryshi, C.steny, C.steny, C.steny].map((c) => new THREE.MeshBasicMaterial({ color: c }));
+      const cel = { x: 3, z: -1 }; // кабинет у перекрёстка (3, -1)
+      for (let i = -12; i < 12; i++) for (let j = -12; j < 12; j++) {
+        const n = 1 + Math.floor(slych() * 3); // 1–3 дома в квартале
+        for (let k = 0; k < n; k++) {
+          const w = KV / n - 0.8, h = 2 + slych() * slych() * 14;
+          const dom = new THREE.Mesh(new THREE.BoxGeometry(w, h, KV - 0.8), matDom);
+          dom.position.set(i * S + S / 2 - KV / 2 + (k + 0.5) * (KV / n), h / 2, j * S + S / 2);
+          scene.add(dom);
+        }
+      }
+
+      // Маршрут по улицам: от метро к кабинету
+      const uzly = [[-2, 5], [-2, 2], [1, 2], [1, -1], [3, -1]].map(([x, z]) => new THREE.Vector3(x * S, 0.06, z * S));
+      const tochki = [];
+      for (let u = 0; u < uzly.length - 1; u++) {
+        const a = uzly[u], b = uzly[u + 1], d = a.distanceTo(b), n = Math.ceil(d / 0.5);
+        for (let s = 0; s < n; s++) tochki.push(a.clone().lerp(b, s / n));
+      }
+      tochki.push(uzly[uzly.length - 1].clone());
+      const lenta = (shir, y) => {
+        const pos = [], idx = [];
+        for (let i = 0; i < tochki.length; i++) {
+          const p = tochki[i], q = tochki[Math.min(i + 1, tochki.length - 1)], r = tochki[Math.max(i - 1, 0)];
+          const dir = (i < tochki.length - 1 ? q.clone().sub(p) : p.clone().sub(r)).normalize(), nor = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(shir / 2);
+          pos.push(p.x + nor.x, y, p.z + nor.z, p.x - nor.x, y, p.z - nor.z);
+          if (i < tochki.length - 1) { const v = i * 2; idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+        return g;
+      };
+      const sloy = (shir, op, ro) => { const m = new THREE.Mesh(lenta(shir, 0.08), new THREE.MeshBasicMaterial({ color: C.marshrut, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, side: THREE.DoubleSide })); m.renderOrder = ro; return m; };
+      const sloi = [sloy(8, 0.22, 3), sloy(5, 0.45, 4)];
+      const svechenie = sloi[1];
+      const yadro = new THREE.Mesh(lenta(3.2, 0.1), new THREE.MeshBasicMaterial({ color: C.marshrut, depthTest: false, side: THREE.DoubleSide }));
+      svechenie.renderOrder = 5; yadro.renderOrder = 6;
+      scene.add(...sloi, yadro);
+      const styki = uzly.slice(1, -1).map((u) => { const d = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), yadro.material); d.rotation.x = -Math.PI / 2; d.position.copy(u).setY(0.1); d.renderOrder = 6; d.visible = false; scene.add(d); return d; });
+      const dolyaStyka = []; { let acc = 0; const L = []; for (let u = 0; u < uzly.length - 1; u++) { acc += uzly[u].distanceTo(uzly[u + 1]); L.push(acc); } L.slice(0, -1).forEach((x) => dolyaStyka.push(x / acc)); }
+      const vsegoTr = (tochki.length - 1) * 6;
+
+      // Начало пути: кольцо второго акцента
+      const nachalo = new THREE.Mesh(new THREE.RingGeometry(2.6, 4.2, 48), new THREE.MeshBasicMaterial({ color: C.akcent2, side: THREE.DoubleSide, depthTest: false }));
+      nachalo.renderOrder = 7;
+      nachalo.rotation.x = -Math.PI / 2; nachalo.position.copy(uzly[0]).setY(0.12); scene.add(nachalo);
+
+      // Метка кабинета: шар на ножке и расходящиеся кольца
+      const metka = new THREE.Group();
+      const nozhka = new THREE.Mesh(new THREE.ConeGeometry(1.6, 6, 24), new THREE.MeshBasicMaterial({ color: C.marshrut }));
+      nozhka.rotation.x = Math.PI; nozhka.position.y = 3;
+      const shar = new THREE.Mesh(new THREE.SphereGeometry(2.6, 32, 16), new THREE.MeshBasicMaterial({ color: C.marshrut }));
+      shar.position.y = 7.4;
+      // свечение метки: мягкое пятно света из центра (холст с радиальным переходом цвета маршрута в прозрачность)
+      const hol = document.createElement("canvas"); hol.width = hol.height = 256;
+      const g2 = hol.getContext("2d"); const rg = g2.createRadialGradient(128, 128, 0, 128, 128, 128);
+      rg.addColorStop(0, C.marshrut); rg.addColorStop(0.35, C.marshrut + "99"); rg.addColorStop(1, C.marshrut + "00");
+      g2.fillStyle = rg; g2.fillRect(0, 0, 256, 256);
+      const oreol = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hol), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      oreol.position.y = 7.4; oreol.scale.set(20, 20, 1);
+      metka.add(oreol, nozhka, shar); metka.position.copy(uzly[uzly.length - 1]); scene.add(metka);
+      const volny = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.4, 48), new THREE.MeshBasicMaterial({ color: C.marshrut, transparent: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.copy(uzly[uzly.length - 1]).setY(0.14); scene.add(m); return m; });
+
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const zaj = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+      const naPuti = (p) => tochki[Math.min(tochki.length - 1, Math.round(p * (tochki.length - 1)))];
+      const metkaA = document.getElementById("metka-a");
+      const v = new THREE.Vector3();
+
+      function renderAt(t) {
+        const p = ease(zaj(t, 0.2, 3.5));          // доля пройденного пути
+        const n = Math.max(6, Math.floor((p * vsegoTr) / 6) * 6);
+        yadro.geometry.setDrawRange(0, n); sloi.forEach((m) => m.geometry.setDrawRange(0, n));
+        styki.forEach((d, i) => { d.visible = p >= dolyaStyka[i]; });
+
+        // камера: облёт с высоты к голове маршрута, в конце над кабинетом
+        const golova = naPuti(p);
+        const k = ease(zaj(t, 0, 4.2));
+        const ugol = -0.35 + 0.6 * k;
+        const vys = 175 - 80 * k, dal = 75 - 15 * k;
+        const cel3 = golova.clone().lerp(uzly[uzly.length - 1], ease(zaj(t, 3.2, 4.2)));
+        camera.position.set(cel3.x + Math.sin(ugol) * dal, vys, cel3.z + Math.cos(ugol) * dal);
+        camera.lookAt(cel3.x + Math.sin(ugol) * 9, 0, cel3.z + Math.cos(ugol) * 9);
+
+        // метка падает с высоты и встаёт
+        const m = zaj(t, 3.5, 3.95);
+        metka.visible = t >= 3.5;
+        metka.position.y = (1 - ease(m)) * 16;
+        metka.scale.setScalar(0.6 + 0.4 * ease(m));
+        volny.forEach((w, i) => { const f = zaj(t, 3.9 + i * 0.35, 4.6 + i * 0.35); w.visible = f > 0 && f < 1; w.scale.setScalar(1 + f * 4); w.material.opacity = 0.8 * (1 - f); });
+
+        renderer.render(scene, camera);
+
+        // подпись начала пути держится над кольцом
+        v.copy(uzly[0]).setY(10).project(camera);
+        metkaA.style.transform = `translate(${(v.x * 0.5 + 0.5) * 1080}px, ${(-v.y * 0.5 + 0.5) * 1920}px)`;
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+      window.__kartaGotova();
+    </script>
+  </body>
+</html>

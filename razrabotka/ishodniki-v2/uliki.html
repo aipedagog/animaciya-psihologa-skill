@@ -3,8 +3,8 @@
   lang="ru"
   data-composition-variables='[
   {"id":"zagolovok","type":"string","label":"Заголовок сверху","default":"Что я вижу в практике про сон и тревогу","maxLength":40},
-  {"id":"cifra","type":"string","label":"Цифра на графике","default":"3 из 5","maxLength":8},
-  {"id":"podpis_cifry","type":"string","label":"Подпись к цифре","default":"по моей практике","maxLength":40},
+  {"id":"cifra","type":"string","label":"Цифра на листе, только числа: «3 из 5», «70%», «9 из 10»","default":"3 из 5","maxLength":7},
+  {"id":"podpis_cifry","type":"string","label":"Подпись к цифре","default":"по моей практике","maxLength":26},
   {"id":"citata","type":"string","label":"Цитата на втором листе","default":"Тревога громче всего говорит ночью, когда тихо.","maxLength":80},
   {"id":"avtor_citaty","type":"string","label":"Чья цитата","default":"психолог, из моих заметок","maxLength":34},
   {"id":"vyvod","type":"string","label":"Вывод на третьем листе","default":"Сон — часть работы с тревогой","maxLength":40},
@@ -64,6 +64,15 @@
           <div id="stol"></div>
           <div class="l" id="A"><div class="ten"></div><div class="lis">
             <div id="cifra" data-var-text="cifra">3 из 5</div>
+            <script>
+              // крупная цифра ужимается, только если не влезает в лист (один раз при загрузке, от текста, без случайности)
+              (function () {
+                const vlez = () => { const c = document.getElementById("cifra"), box = c.parentElement; let fs = 170; c.style.whiteSpace = "nowrap"; c.style.display = "inline-block"; c.style.fontSize = fs + "px"; const cs = getComputedStyle(box), shir = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 6; while (fs > 80 && c.offsetWidth > shir) { fs -= 4; c.style.fontSize = fs + "px"; } };
+                vlez();
+                window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+                window.__hf.buildReady.cifraVlez = (document.fonts ? document.fonts.ready : Promise.resolve()).then(vlez);
+              })();
+            </script>
             <div id="podpis" data-var-text="podpis_cifry">по моей практике</div>
             <div id="tochki"><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i></div>
           </div></div>

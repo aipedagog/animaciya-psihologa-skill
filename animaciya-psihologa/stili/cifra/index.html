@@ -2,16 +2,21 @@
 <html
   lang="ru"
   data-composition-variables='[
-    {"id":"tema","type":"string","label":"Тема сверху","default":"О моей практике","maxLength":28},
-    {"id":"chislo","type":"string","label":"Число (только цифры, без пробелов)","default":"1200","maxLength":5},
-    {"id":"edinica","type":"string","label":"Знак или слово после числа","default":"+","maxLength":6},
-    {"id":"podpis","type":"string","label":"Что значит число","default":"часов консультаций с людьми, которые устали жить на автомате","maxLength":80},
-    {"id":"istochnik","type":"string","label":"Откуда число (источник или «по моей практике»)","default":"По моей практике с 2018 года","maxLength":60},
-    {"id":"fon","type":"color","label":"Цвет фона сверху","default":"#b3cdd7"},
-    {"id":"fon2","type":"color","label":"Цвет фона снизу (переход)","default":"#5bc0de"},
-    {"id":"akcent","type":"color","label":"Цвет числа","default":"#052a3d"},
-    {"id":"tekst","type":"color","label":"Цвет текста","default":"#0b132b"}
-  ]'
+  {"id": "tema", "type": "string", "label": "Тема (сверху)", "default": "Моя практика", "maxLength": 28},
+  {"id": "chislo", "type": "string", "label": "Число (только цифры)", "default": "1200", "maxLength": 5},
+  {"id": "edinica", "type": "string", "label": "Единица рядом с числом", "default": "+", "maxLength": 6},
+  {"id": "podpis", "type": "string", "label": "Подпись под графиком", "default": "часов консультаций", "maxLength": 70},
+  {"id": "sobytie", "type": "string", "label": "Подпись события на линии", "default": "начала вести блог", "maxLength": 24},
+  {"id": "istochnik", "type": "string", "label": "Источник (виден в кадре)", "default": "по моей практике с 2018 года", "maxLength": 50},
+  {"id": "fon", "type": "color", "label": "Фон", "default": "#0b132b"},
+  {"id": "setka", "type": "color", "label": "Сетка пола", "default": "#3a506b"},
+  {"id": "liniya", "type": "color", "label": "Линия до события", "default": "#5bc0de"},
+  {"id": "akcent", "type": "color", "label": "Линия после события и свечение", "default": "#d97706"},
+  {"id": "plashka", "type": "color", "label": "Стеклянная плашка", "default": "#1c2541"},
+  {"id": "svet", "type": "color", "label": "Свечение плашки", "default": "#19d1e6"},
+  {"id": "tekst", "type": "color", "label": "Текст", "default": "#ffffff"},
+  {"id": "tekst2", "type": "color", "label": "Подписи", "default": "#f4d6b0"}
+]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -30,75 +35,190 @@
       @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fon); }
-      #root { position: relative; width: 100%; height: 100%; background: radial-gradient(ellipse 900px 760px at 18% 10%, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%), linear-gradient(165deg, var(--fon) 0%, var(--fon2) 100%); color: var(--tekst); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--fon); color: var(--tekst); }
+      #scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
 
-      /* Тонкая сетка точек: фон не плоский */
-      #setka {
-        position: absolute; inset: 0;
-        background-image: radial-gradient(circle, rgba(255,255,255,0.10) 2px, transparent 2.5px);
-        background-size: 54px 54px; background-position: 27px 27px;
-      }
-      #svet { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 900px at 50% 38%, rgba(255,255,255,0.08), rgba(0,0,0,0) 70%); }
+      #tema { position: absolute; left: 90px; right: 90px; top: 190px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; color: var(--tekst2); z-index: 2; }
+      #chislo-blok { position: absolute; left: 90px; right: 90px; top: 240px; display: flex; align-items: baseline; white-space: nowrap; font-family: "Montserrat", sans-serif; font-weight: 700; line-height: 1; }
+      #chislo-ramka { display: inline-block; color: var(--tekst); font-variant-numeric: tabular-nums; }
+      #chislo-zhivoe { display: inline-block; }
+      #edinica { color: var(--akcent); margin-left: 0.04em; font-size: 0.7em; }
+      #chislo-var { display: none; }
 
-      #tema {
-        position: absolute; left: 100px; right: 100px; top: 300px; text-align: center;
-        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px;
-        letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8;
+      .metka-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #metka-sobytie .metka {
+        position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+        padding: 14px 26px; border-radius: 22px;
+        font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: var(--tekst);
+        background: rgba(28,37,65,0.78);
+        border: 2px solid var(--tekst2);
+        box-shadow: 0 0 46px 4px var(--svet);
       }
-      #chislo-blok {
-        position: absolute; left: 40px; right: 40px; top: 400px; height: 400px;
-        display: flex; align-items: baseline; justify-content: center;
-        font-family: "Montserrat", sans-serif; font-weight: 700; color: var(--akcent);
-        font-variant-numeric: tabular-nums;
+
+      #plashka {
+        position: absolute; left: 90px; right: 90px; top: 1040px; height: 290px;
+        border-radius: 36px; padding: 30px 44px;
+        background:
+          repeating-linear-gradient(90deg, rgba(25,209,230,0.07) 0 6px, rgba(25,209,230,0) 6px 22px),
+          linear-gradient(160deg, rgba(25,209,230,0.34) 0%, rgba(28,37,65,0.90) 70%);
+        border: 2px solid var(--tekst2);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 24px 110px 0 var(--svet), 0 0 34px 0 var(--svet);
       }
-      #chislo { font-size: 300px; line-height: 400px; letter-spacing: -0.04em; }
-      #edinica { font-size: 150px; line-height: 400px; margin-left: 14px; }
-      #liniya {
-        position: absolute; left: 240px; width: 600px; top: 830px; height: 10px; border-radius: 5px;
-        background: var(--akcent);
-      }
-      #podpis-okno { position: absolute; left: 110px; right: 110px; top: 900px; }
-      #podpis {
-        font-family: "PT Serif", serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-align: center;
-      }
-      #istochnik-okno { position: absolute; left: 110px; right: 110px; top: 1230px; }
-      #istochnik {
-        font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 30px; text-align: center; opacity: 0.7;
-      }
+      #podpis { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 48px; line-height: 1.12; color: var(--tekst); }
+      #istochnik { margin-top: 16px; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 34px; color: var(--tekst2); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
-      <div id="setka"></div>
-      <div id="svet"></div>
-      <div id="tema" data-var-text="tema">О моей практике</div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <canvas id="scena" width="1080" height="1920"></canvas>
+      <div id="tema" data-var-text="tema">Моя практика</div>
       <div id="chislo-blok">
-        <span id="chislo" data-var-text="chislo">1200</span><span id="edinica" data-var-text="edinica">+</span>
+        <div id="chislo-ramka"><span id="chislo-zhivoe">0</span></div>
+        <div id="edinica" data-var-text="edinica">+</div>
       </div>
-      <div id="liniya"></div>
-      <div id="podpis-okno"><div id="podpis" data-var-text="podpis">часов консультаций с людьми, которые устали жить на автомате</div></div>
-      <div id="istochnik-okno"><div id="istochnik" data-var-text="istochnik">По моей практике с 2018 года</div></div>
+      <span id="chislo-var" data-var-text="chislo">1200</span>
+      <div class="metka-pos" id="metka-sobytie"><div class="metka" data-var-text="sobytie">начала вести блог</div></div>
+      <div id="plashka">
+        <div id="podpis" data-var-text="podpis">часов консультаций</div>
+        <div id="istochnik" data-var-text="istochnik">по моей практике с 2018 года</div>
+      </div>
     </div>
-    <script>
-      const tl = gsap.timeline({ paused: true });
-      const el = document.getElementById("chislo");
-      const itog = el.textContent.trim();
-      const celoe = /^\d+$/.test(itog) ? parseInt(itog, 10) : null;
-      const schet = { v: 0 };
-      const pokazat = () => { el.textContent = celoe === null ? itog : String(Math.round(schet.v)); };
 
-      // 0–1.6 с: число набирается с нуля (на первом кадре уже стоит 0 и тема)
-      tl.fromTo(schet, { v: 0 }, { v: celoe === null ? 0 : celoe, duration: 1.6, ease: "power3.out", onUpdate: pokazat, onComplete: pokazat }, 0);
-      tl.fromTo("#chislo-blok", { scale: 0.86, transformOrigin: "50% 60%" }, { scale: 1, duration: 1.6, ease: "power3.out" }, 0);
-      // 0.4–1.4 с: линия под числом
-      tl.fromTo("#liniya", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 0.4);
-      // 1.3–2.0 с: подпись выезжает снизу из-под края
-      tl.fromTo("#podpis", { yPercent: 100, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.out" }, 1.3);
-      // 1.9–2.4 с: источник
-      tl.fromTo("#istochnik", { yPercent: 100, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0% 0)", duration: 0.5, ease: "power2.out" }, 1.9);
-      // 2.4–5 с: всё стоит
-      pokazat();
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.cifra = new Promise((r) => { window.__cifraGotova = r; });
+
+      const per0 = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const final = String(per0.chislo || document.getElementById("chislo-var").textContent || "1200").replace(/\D/g, "") || "0";
+      const cel = parseInt(final, 10);
+      const edTxt = String(per0.edinica != null ? per0.edinica : document.getElementById("edinica").textContent);
+      // размер числа: влезть в 900 px вместе с единицей
+      const razm = Math.max(110, Math.min(380, Math.floor(900 / (final.length * 0.7 + edTxt.length * 0.4))));
+      document.getElementById("chislo-blok").style.fontSize = razm + "px";
+      const zhivoe = document.getElementById("chislo-zhivoe");
+      const schet = { v: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(schet, { v: 0 }, { v: cel, duration: 3.2, ease: "power3.out", onUpdate: () => { zhivoe.textContent = String(Math.round(schet.v)); } }, 0);
+      // плашка въезжает снизу, подпись события проявляется маской в момент вспышки
+      tl.fromTo("#plashka", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      window.__cifraTl = tl;
       window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+      const per = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const css = getComputedStyle(document.documentElement);
+      const cvet = (id, zap) => per[id] || css.getPropertyValue("--" + id).trim() || zap;
+      const C = { fon: cvet("fon", "#0b132b"), setka: cvet("setka", "#3a506b"), liniya: cvet("liniya", "#5bc0de"), akcent: cvet("akcent", "#d97706"), pesok: cvet("tekst2", "#f4d6b0"), svet: cvet("svet", "#19d1e6") };
+
+      const canvas = document.getElementById("scena");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1920, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(C.fon);
+      scene.fog = new THREE.Fog(C.fon, 160, 520);
+      const camera = new THREE.PerspectiveCamera(32, 1080 / 1920, 1, 2000);
+
+      // Пол: сетка уходит вдаль
+      const mSetka = new THREE.LineBasicMaterial({ color: C.setka });
+      const pts = [];
+      for (let i = -30; i <= 30; i++) pts.push(i * 10, 0, -700, i * 10, 0, 60);
+      for (let z = -700; z <= 60; z += 10) pts.push(-300, 0, z, 300, 0, z);
+      const gS = new THREE.BufferGeometry(); gS.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      scene.add(new THREE.LineSegments(gS, mSetka));
+
+      // Линия графика (в вертикальной плоскости на полу)
+      const N = 140, X0 = -34, X1 = 34, UE = 0.46;
+      const kriv = (u) => 2.5 + 33 * (0.38 * u + 0.62 * Math.pow(u, 2.6)) + 0.8 * Math.sin(u * 17) * (1 - u) * (u > 0.02 ? 1 : 0) * 1.4;
+      const P = [];
+      for (let i = 0; i <= N; i++) { const u = i / N; P.push(new THREE.Vector3(X0 + (X1 - X0) * u, kriv(u), 0)); }
+      const iE = Math.round(UE * N);
+      const lenta = (shir, rezhim) => {
+        const pos = [], col = [], idx = [];
+        const cT = new THREE.Color(C.svet), cA = new THREE.Color(C.akcent), cL = new THREE.Color(C.liniya), cN = new THREE.Color(0x000000);
+        for (let i = 0; i <= N; i++) {
+          const p = P[i], q = P[Math.min(i + 1, N)], r = P[Math.max(i - 1, 0)];
+          const d = q.clone().sub(r).normalize(), nx = -d.y * shir / 2, ny = d.x * shir / 2;
+          pos.push(p.x + nx, p.y + ny, 0, p.x - nx, p.y - ny, 0);
+          const c = rezhim === "biryuza" ? cT : (i < iE ? (rezhim === "yadro" ? cL : cN) : cA);
+          col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+          if (i < N) { const v = i * 2; idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+        return g;
+      };
+      const sloy = (shir, op, ro) => { const m = new THREE.Mesh(lenta(shir, "svet"), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = ro; return m; };
+      const sloy2 = (shir, op, ro, rezh) => { const m = new THREE.Mesh(lenta(shir, rezh), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = ro; return m; };
+      const sloi = [sloy2(9, 0.10, 2, "biryuza"), sloy2(5.2, 0.18, 3, "biryuza"), sloy2(2.0, 1, 4, "svet")];
+      const yadro = new THREE.Mesh(lenta(1.1, "yadro"), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false }));
+      yadro.renderOrder = 6;
+      scene.add(...sloi, yadro);
+
+      // Голова линии и точка события
+      const golova = new THREE.Group(); golova.add(new THREE.Mesh(new THREE.CircleGeometry(1.7, 32), new THREE.MeshBasicMaterial({ color: C.pesok, depthTest: false })));
+      [[5, 0.14], [3.4, 0.26]].forEach(([r, o]) => golova.add(new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.MeshBasicMaterial({ color: C.svet, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false }))));
+      golova.children.forEach((c, i) => { c.renderOrder = 8 + i * 0; }); scene.add(golova);
+      const tE = P[iE];
+      const vsp = new THREE.Mesh(new THREE.CircleGeometry(2, 40), new THREE.MeshBasicMaterial({ color: C.svet, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false }));
+      vsp.position.copy(tE); vsp.renderOrder = 9; scene.add(vsp);
+      const kolca = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(2.2, 3, 48), new THREE.MeshBasicMaterial({ color: C.svet, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false })); m.position.copy(tE); m.renderOrder = 9; scene.add(m); return m; });
+      // линия-ножка от точки события до пола
+      const nog = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(tE.x, 0, 0), tE.clone()]), new THREE.LineBasicMaterial({ color: C.setka }));
+      scene.add(nog);
+      // отражение линии в полу не рисуем; пятно света на полу под событием
+      const pyatno = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicMaterial({ color: C.svet, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      pyatno.rotation.x = -Math.PI / 2; pyatno.position.set(tE.x, 0.05, 0); scene.add(pyatno);
+
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const zaj = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+      const T0 = 0.4, T1 = 4.3;
+      const dolya = (t) => { const x = zaj(t, T0, T1); return 1 - Math.pow(1 - x, 1.8) * 0 - 0 + 0 === 1 ? x * x * (3 - 2 * x) : x * x * (3 - 2 * x); };
+      let tEv = T0; for (let lo = T0, hi = T1, k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (dolya(mid) < UE) lo = mid; else hi = mid; tEv = hi; }
+      const vsego = N * 6;
+      const metka = document.getElementById("metka-sobytie");
+      const metkaIn = metka.firstElementChild;
+      const v = new THREE.Vector3();
+
+      function renderAt(t) {
+        const p = dolya(t);
+        const f = p * N, ni = Math.floor(f);
+        const n = Math.max(6, Math.min(vsego, ni * 6 + 6));
+        yadro.geometry.setDrawRange(0, n); sloi.forEach((m) => m.geometry.setDrawRange(0, n));
+        const hi = Math.min(N, ni), fr = f - hi, h0 = P[hi], h1 = P[Math.min(N, hi + 1)];
+        golova.position.set(h0.x + (h1.x - h0.x) * fr, h0.y + (h1.y - h0.y) * fr, 0.2);
+        golova.visible = p > 0 && p < 1;
+        const ek = t - tEv; // время после события
+        const vs = ek > 0 ? zaj(ek, 0, 0.9) : 0;
+        vsp.visible = ek > 0 && vs < 1; vsp.scale.setScalar(1 + vs * 5); vsp.material.opacity = 0.9 * (1 - vs);
+        kolca.forEach((w, i) => { const g = zaj(ek, i * 0.3, 1.1 + i * 0.3); w.visible = ek > 0 && g < 1; w.scale.setScalar(1 + g * 7); w.material.opacity = 0.9 * (1 - g); });
+        pyatno.material.opacity = 0.35 * ease(zaj(ek, 0, 0.8));
+        nog.visible = ek >= 0;
+
+        // камера: плавный облёт и наезд, к концу спокойно
+        const k = ease(zaj(t, 0, 5.2));
+        const ugol = -0.5 + 0.38 * k, dist = 315 - 30 * k, vys = 44 - 6 * k;
+        camera.position.set(Math.sin(ugol) * dist, vys, Math.cos(ugol) * dist);
+        camera.lookAt(2, 7, 0);
+        renderer.render(scene, camera);
+
+        v.copy(tE).setY(tE.y + 3).project(camera);
+        metka.style.transform = `translate(${(v.x * 0.5 + 0.5) * 1080}px, ${(-v.y * 0.5 + 0.5) * 1920}px)`;
+        // подпись события: появляется маской после вспышки
+        const m = ease(zaj(ek, 0.15, 0.65));
+        metkaIn.style.clipPath = `inset(${(1 - m) * 100}% -200px 0% -200px)`;
+        metkaIn.style.marginTop = ((1 - m) * 30) + "px";
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+      window.__cifraGotova();
     </script>
   </body>
 </html>
