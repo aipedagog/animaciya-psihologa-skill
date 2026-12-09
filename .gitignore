@@ -5,7 +5,7 @@ node_modules/
 razrabotka/test*/
 razrabotka/proba-*/
 razrabotka/prohod-*
-razrabotka/snap-*/
+razrabotka/snap*/
 razrabotka/renders/
 razrabotka/shrifty/
 razrabotka/*.json
